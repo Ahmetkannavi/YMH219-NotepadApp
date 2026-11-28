@@ -8,5 +8,5 @@
     <ApplicationIcon>Assets/app.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
   </PropertyGroup>
-  <ItemGroup><EmbeddedResource Include="Assets/mark.png" /></ItemGroup>
+  <ItemGroup><Compile Remove="Kontroller/**/*.cs" /><EmbeddedResource Include="Assets/mark.png" /></ItemGroup>
 </Project>
