@@ -11,9 +11,11 @@ try
     Check(store.Load().Single() == original, "JSON gidiş dönüşü");
     var revised = Not.FromEditor(original, "Son başlık", "Yeni içerik");
     Check(revised.Id == original.Id && revised.Olusturma == original.Olusturma, "Kimlik ve oluşturma tarihi");
-    string txt = Path.Combine(folder.FullName, "not.txt");
+    string txt = Path.Combine(folder.FullName, "not.TXT");
     NoteStore.Export(txt, revised.Baslik, revised.Icerik);
     Check(File.ReadAllText(txt) == revised.Baslik + Environment.NewLine + Environment.NewLine + revised.Icerik, "TXT");
+    Reject<InvalidDataException>(() => NoteStore.Export(json, revised.Baslik, revised.Icerik));
+    Check(store.Load().Single() == original, "TXT aktarımında defter dosyasının korunması");
     Reject<IOException>(() => { using var other = new NoteStore(folder.FullName); });
     File.Delete(json);
     Reject<IOException>(() => store.Load());

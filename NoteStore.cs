@@ -62,6 +62,9 @@ internal sealed class NoteStore : IDisposable
 
     public static void Export(string destination, string title, string body)
     {
+        if (!string.Equals(Path.GetExtension(destination), ".txt", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("Dışa aktarma dosyasının uzantısı .txt olmalıdır.");
+
         File.WriteAllText(destination, title + Environment.NewLine + Environment.NewLine + body, new UTF8Encoding(true));
     }
 
